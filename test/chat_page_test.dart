@@ -107,6 +107,26 @@ class _StuckConversation extends ChangeNotifier implements Conversation {
 }
 
 void main() {
+  testWidgets('the mic caption never covers the last reply button',
+      (WidgetTester tester) async {
+    usePhone(tester);
+    // An iPhone's home bar.
+    tester.view.padding = const FakeViewPadding(top: 47 * 3, bottom: 34 * 3);
+    final DemoConversation talk = DemoConversation(agent: _FastAgent());
+    await tester.pumpWidget(
+        MaterialApp(home: ChatPage(title: 'Goa', conversation: talk)));
+
+    // Enough turns to fill the screen, so the thread rests at its very end.
+    for (int i = 0; i < 6; i++) {
+      talk.send('And another thing');
+      await pumpFor(tester, 900);
+    }
+
+    final double button = tester.getBottomLeft(find.text('Next month').last).dy;
+    final double caption = tester.getTopLeft(find.text('Tap to interrupt')).dy;
+    expect(button, lessThan(caption));
+  });
+
 
   testWidgets('while connecting the screen says so, and does not invite talking',
       (WidgetTester tester) async {

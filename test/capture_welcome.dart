@@ -10,10 +10,15 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:backPAC/app/app.dart';
 
+import 'capture_fonts.dart';
+
 /// Renders the real widget tree to a PNG, for eyeballing the design without a
-/// device. Run with: SHOT_OUT=/tmp/shots flutter test test/screenshot_test.dart
+/// device. Run with: SHOT_OUT=/tmp/shots flutter test test/capture_welcome.dart
 void main() {
+  setUpAll(loadRealFonts);
+
   testWidgets('capture welcome page', (WidgetTester tester) async {
+    silenceAudio();
     final String dir = Platform.environment['SHOT_OUT'] ?? 'shots';
     Directory(dir).createSync(recursive: true);
 

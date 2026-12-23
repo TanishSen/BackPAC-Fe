@@ -13,7 +13,6 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 
-import 'package:backPAC/app/app_theme.dart';
 import 'package:backPAC/features/history/data/history_client.dart';
 import 'package:backPAC/features/history/history_page.dart';
 import 'package:backPAC/features/premium/premium_service.dart';
@@ -27,6 +26,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
+
+import 'capture_fonts.dart';
 
 class _Sells extends PremiumService {
   _Sells() : super.forTesting();
@@ -91,8 +92,8 @@ final http.Client _backend = MockClient((http.Request r) async {
           'completed': 2, 'inProgress': 6, 'bucketList': 4,
         },
         'plan': <String, dynamic>{
-          'billingEnabled': true, 'premium': false, 'freeMonthlyLimit': 5,
-          'usedThisMonth': 2, 'remainingThisMonth': 3,
+          'billingEnabled': true, 'premium': false, 'freeMonthlyLimit': 3,
+          'usedThisMonth': 1, 'remainingThisMonth': 2,
         },
       });
     case '/api/v1/sessions':
@@ -116,22 +117,6 @@ final http.Client _backend = MockClient((http.Request r) async {
   return http.Response('{}', 404);
 });
 
-Future<void> _fonts() async {
-  final FontLoader poppins = FontLoader('Poppins');
-  for (final String w in <String>['Regular', 'Medium', 'SemiBold', 'Bold']) {
-    poppins.addFont(rootBundle.load('assets/fonts/Poppins-$w.ttf'));
-  }
-  await poppins.load();
-  final String flutter = Platform.environment['FLUTTER_ROOT'] ??
-      '${Platform.environment['HOME']}/development/flutter';
-  final File icons = File('$flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
-  if (icons.existsSync()) {
-    final FontLoader material = FontLoader('MaterialIcons')
-      ..addFont(Future<ByteData>.value(ByteData.sublistView(icons.readAsBytesSync())));
-    await material.load();
-  }
-}
-
 Future<void> _shoot(WidgetTester tester, Widget page, String name, {double height = 844}) async {
   final String dir = Platform.environment['SHOT_OUT'] ?? 'shots';
   Directory(dir).createSync(recursive: true);
@@ -144,7 +129,7 @@ Future<void> _shoot(WidgetTester tester, Widget page, String name, {double heigh
   final GlobalKey key = GlobalKey();
   await tester.pumpWidget(RepaintBoundary(
     key: key,
-    child: MaterialApp(debugShowCheckedModeBanner: false, theme: buildAppTheme(), home: page),
+    child: MaterialApp(debugShowCheckedModeBanner: false, theme: captureTheme(), home: page),
   ));
   for (int i = 0; i < 30; i++) {
     await tester.pump(const Duration(milliseconds: 33));
@@ -158,7 +143,7 @@ Future<void> _shoot(WidgetTester tester, Widget page, String name, {double heigh
 }
 
 void main() {
-  setUpAll(_fonts);
+  setUpAll(loadRealFonts);
 
   testWidgets('capture history', (WidgetTester tester) async {
     await _shoot(
@@ -187,7 +172,7 @@ void main() {
       UpgradePage(
         premium: _Sells(),
         client: ProfileClient(baseUrl: 'http://t', client: _backend, accessToken: () => 't'),
-        plan: const PlanInfo(billingEnabled: true, freeMonthlyLimit: 5, remainingThisMonth: 3),
+        plan: const PlanInfo(billingEnabled: true, freeMonthlyLimit: 3, remainingThisMonth: 2),
       ),
       'upgrade',
       height: 1100,
