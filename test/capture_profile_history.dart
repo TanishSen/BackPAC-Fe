@@ -175,7 +175,6 @@ void main() {
         plan: const PlanInfo(billingEnabled: true, freeMonthlyLimit: 3, remainingThisMonth: 2),
       ),
       'upgrade',
-      height: 1100,
     );
   });
 }
