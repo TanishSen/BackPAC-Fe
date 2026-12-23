@@ -290,7 +290,9 @@ class _ChatPageState extends State<ChatPage> {
                         AppSpacing.pageH,
                         8,
                         AppSpacing.pageH,
-                        _typingMode ? 16 : 190,
+                        _typingMode
+                            ? 16
+                            : 190 + MediaQuery.paddingOf(context).bottom,
                       ),
                       itemCount: messages.length + (_talk.isTyping ? 1 : 0),
                       separatorBuilder: (BuildContext context, int i) =>

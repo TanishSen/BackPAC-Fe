@@ -1,12 +1,26 @@
 # backPAC
 
-**A voice travel planner with a face.** You talk to COOKIE — an orb drawn and
-animated entirely in code — and it plans the trip with you: trains, flights and
-places to stay, found live, said out loud, and kept as a conversation you can
-pick up again later.
+[![CI](https://github.com/TanishSen/BackPAC-Fe/actions/workflows/ci.yml/badge.svg)](https://github.com/TanishSen/BackPAC-Fe/actions/workflows/ci.yml)
 
-Built for the RevenueCat Shipaton 2026. Flutter app, FastAPI backend, and a
+**A voice travel planner with a face.** You talk to COOKIE, an orb drawn and
+animated entirely in code, and it plans the trip with you. It searches trains,
+flights and places to stay, tells you the options out loud, and keeps the
+conversation so you can pick it up again later.
+
+Built for the RevenueCat Shipaton 2026: a Flutter app, a FastAPI backend, and a
 Pipecat voice agent on Claude.
+
+<p>
+  <img src="shots/welcome.png" width="24%" alt="Welcome screen with COOKIE saying hello" />
+  <img src="shots/chat.png" width="24%" alt="Planning a weekend in Goa with the agent" />
+  <img src="shots/history.png" width="24%" alt="Past conversations with filters and groups" />
+  <img src="shots/upgrade.png" width="24%" alt="The Premium paywall" />
+</p>
+
+*Screens drawn by the app's own code with sample data.*
+
+**What is live and what is not:** flight prices are live when a Travelpayouts
+token is set. Trains and stays are sample data until a real provider is added.
 
 | Repository | What |
 |---|---|
@@ -86,9 +100,11 @@ test/             widget and unit tests (flutter test)
 ## Tests
 
 ```bash
-flutter analyze
+flutter analyze --no-fatal-infos
 flutter test
-SHOT_OUT=/tmp/shots flutter test test/capture_profile_history.dart   # renders screens to PNG
+
+# Redraw the pictures above, into shots/
+flutter test test/capture_welcome.dart test/capture_chat.dart test/capture_profile_history.dart
 ```
 
 ## Licence
